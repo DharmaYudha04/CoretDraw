@@ -1,114 +1,119 @@
 # CoretDraw
 
-CoretDraw adalah aplikasi grafika komputer 2D interaktif berbasis desktop. Aplikasi ini dibuat untuk tugas kelompok mata kuliah Grafika Komputer.
+CoretDraw adalah aplikasi grafika 2D interaktif berbasis Python dan PySide6. Project ini dibuat untuk kebutuhan pembelajaran Grafika Komputer, terutama untuk mencoba algoritma menggambar objek 2D, transformasi, animasi sederhana, dan manipulasi objek pada canvas.
 
-## Fitur Utama
+## Fitur
 
-- Canvas besar dan responsif mengikuti ukuran window
-- Menu atas: File, Edit, View, Object, Transform, Animation, Help
-- Sidebar tools: Select, Brush, Eraser, Fill
-- Shape tools: Point, Line, Circle, Ellipse, Rectangle, Polygon
-- Pengaturan warna stroke dan fill
-- Indikator warna aktif di sidebar dan status bar
-- Pengaturan ukuran brush / ketebalan garis
-- Koordinat mouse di status bar
-- Select object dan multi-select
-- Translasi dengan klik-drag pada tool Select
-- Transformasi: Translate, Rotate, Scale
-- Animasi: Move, Rotate, Scale, Bounce
-- Undo, Redo, Clear Canvas
-- Export gambar ke PNG
-- Panel rumus transformasi
+- Canvas gambar interaktif berbasis Qt.
+- Tool utama: Select, Brush, Eraser, dan Fill.
+- Shape: Point, Line, Circle, Ellipse, Rectangle, Triangle, dan Trapezoid.
+- Pilihan algoritma:
+  - Garis: Bresenham dan DDA.
+  - Lingkaran: Midpoint dan Bresenham.
+  - Elips: Midpoint dan Bresenham.
+- Pengaturan warna stroke dan fill.
+- Pengaturan ketebalan garis atau ukuran brush.
+- Transformasi objek: translate, rotate, scale, grayscale, dan reset transform.
+- Pengaturan urutan objek: bring to front dan send to back.
+- Undo dan redo.
+- Animasi sederhana: move, rotate, scale, dan bounce.
+- Export canvas ke file PNG.
 
-## Multi-Select dan Drag
+## Kebutuhan
 
-Tool **Move** sudah dihapus agar toolbar lebih sederhana. Semua pemilihan dan pemindahan objek dilakukan lewat tool **Select**.
+- Python 3.10 atau lebih baru.
+- PySide6.
 
-Cara pakai:
+Dependency project tersedia di file `requirements.txt`.
 
-- Klik objek untuk memilih satu objek.
-- Klik lalu drag objek untuk memindahkannya.
-- `Shift + Klik` untuk menambah atau melepas objek dari pilihan.
-- `Ctrl + Klik` juga bisa dipakai untuk menambah atau melepas objek dari pilihan.
-- Jika beberapa objek sudah dipilih, drag salah satu objek terpilih untuk memindahkan semuanya sekaligus.
+## Instalasi
 
-Fitur transformasi seperti Translate, Rotate, Scale, Grayscale, Bring to Front, Send to Back, Delete, Stroke Color, Fill Color, dan Size/Width berlaku untuk semua objek yang sedang dipilih.
+Masuk ke folder project:
 
-## Fitur Fill Tool
-
-Tool **Fill** digunakan untuk mengisi ruang kosong/area tertutup berdasarkan titik yang diklik.
-
-Terdapat dua mode:
-
-1. **Area ini saja**  
-   Mengisi hanya area yang tersambung dengan titik klik. Cocok untuk mengisi satu ruang tertutup saja.
-
-2. **Semua area serupa**  
-   Mengisi semua area yang memiliki warna/sifat pixel yang sama dengan titik klik. Cocok jika ingin mengisi beberapa daerah kosong yang sejenis sekaligus.
-
-Catatan: Fill Tool memakai **Fill Color**. Jika Fill Color masih `None`, aplikasi memakai Stroke Color sebagai warna pengisi agar tetap bisa langsung dicoba.
-
-## Cara Menjalankan
-
-1. Install Python 3.10 atau lebih baru.
-2. Install dependency:
-
-```bash
-pip install -r requirements.txt
+```powershell
+cd "\CoretDraw"
 ```
 
-3. Jalankan aplikasi:
+Opsional, buat virtual environment:
 
-```bash
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+Install dependency:
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+## Menjalankan Aplikasi
+
+Jalankan file utama:
+
+```powershell
 python main.py
 ```
 
-## Cara Build Menjadi EXE
+Setelah dijalankan, window aplikasi akan terbuka dengan sidebar di sebelah kiri dan canvas di sebelah kanan.
 
-Jalankan perintah berikut di Windows:
+## Cara Penggunaan Singkat
 
-```bash
-pyinstaller --onefile --windowed --name CoretDraw main.py
-```
-
-Hasil build ada di folder:
-
-```text
-dist/CoretDraw.exe
-```
+1. Pilih tool dari sidebar.
+2. Untuk menggambar shape, pilih jenis shape dari dropdown `SHAPES`.
+3. Pilih algoritma garis, lingkaran, atau elips dari bagian `ALGORITMA`.
+4. Atur warna stroke, fill, dan ukuran garis dari sidebar.
+5. Klik dan drag pada canvas untuk membuat objek.
+6. Gunakan tool `Select` untuk memilih objek.
+7. Setelah objek dipilih, gunakan tombol transformasi untuk translate, rotate, scale, grayscale, atau reset.
+8. Gunakan menu `Edit` untuk undo, redo, atau delete.
+9. Gunakan menu `File > Export PNG` untuk menyimpan hasil gambar.
 
 ## Shortcut
 
-- `Ctrl+Z` untuk Undo.
-- `Ctrl+Shift+Z` untuk Redo.
+- `Ctrl + Z`: Undo.
+- `Ctrl + Shift + Z`: Redo.
+- `Delete`: Hapus objek terpilih.
+- `Ctrl + Scroll`: Zoom canvas.
+- `Shift + Scroll`: Geser canvas secara horizontal.
+
+## Struktur Project
+
+```text
+CoretDraw/
++-- main.py
++-- requirements.txt
++-- app/
+    +-- algorithms/     # Implementasi algoritma garis, lingkaran, elips, dan fill
+    +-- animation/      # Logika animasi objek
+    +-- canvas/         # Widget canvas dan renderer objek
+    +-- history/        # Undo dan redo
+    +-- models/         # Model data objek grafis
+    +-- tools/          # Tool interaksi pengguna
+    +-- transforms/     # Operasi transformasi objek
+    +-- ui/             # Main window dan sidebar
+```
+
+## Entry Point
+
+File utama project adalah:
+
+```text
+main.py
+```
+
+File ini membuat `QApplication`, membuka `MainWindow`, lalu menjalankan event loop Qt.
 
 ## Catatan
 
-Build `.exe` sebaiknya dilakukan di Windows agar menghasilkan file executable Windows. Grid dan Snap to Grid sudah dihapus agar canvas terlihat lebih bersih.
+Jika command `py` tidak tersedia di Windows, gunakan `python`:
 
+```powershell
+python main.py
+```
 
-## Catatan Optimasi Brush
-Versi ini mengoptimalkan brush dengan menyimpan path secara bertahap, membatasi titik yang terlalu rapat, dan hanya me-refresh area kecil saat menggambar. Hal ini mengurangi lag saat coretan semakin banyak.
+Jika muncul error `No module named PySide6`, pastikan dependency sudah diinstall dengan:
 
-## Update Brush Super Halus
-Versi ini memakai quadratic smoothing untuk brush, menyaring titik yang terlalu rapat, dan hanya me-refresh area kecil yang berubah. Hasil brush menjadi lebih halus dan tetap ringan walaupun coretan semakin banyak.
-
-
-## Catatan versi Brush Stable
-- Brush diperbaiki agar tidak ada dot besar di awal stroke.
-- Brush memakai cap datar dan join halus agar ukuran stroke konsisten.
-- Repaint brush dibuat full-canvas untuk mencegah garis hilang saat mouse bergerak jauh/cepat, tetapi tetap ringan karena stroke disimpan sebagai bitmap layer.
-
-
-## Update UI
-
-Bagian **SHAPES** pada sidebar sekarang memakai dropdown agar tampilan lebih ringkas dan area sidebar lebih tertata. Pilih shape dari dropdown, lalu gambar di canvas seperti biasa.
-
-- Hasil Brush dapat dipilih dengan Select, lalu digeser bersama objek lain.
-
-
-## Shortcut
-
-- `Ctrl + Z`: Undo
-- `Ctrl + Shift + Z`: Redo
-- `Delete`: Hapus objek yang sedang dipilih
+```powershell
+python -m pip install -r requirements.txt
+```
